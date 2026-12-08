@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRYSTAL BUILDER – Virtual Laboratory of Crystal Structure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">◈ CRYSTAL BUILDER</div>
+  <nav>
+    <button data-p="home" class="on">Home</button>
+    <button data-p="materi">Learn Crystal</button>
+    <button data-p="explorer">Crystal Explorer</button>
+    <button data-p="simulasi">Crystal Builder</button>
+    <button data-p="compare">Compare Structures</button>
+    <button data-p="kuis">Crystal Mission</button>
+    <button data-p="tentang">Tentang</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ===== HOME ===== -->
+<section id="home" class="page on">
+  <div class="hero">
+    <div>
+      <h1>CRYSTAL BUILDER</h1>
+      <h2>Your Interactive Playground for Crystal Structure</h2>
+      <p>Media pembelajaran interaktif Fisika Zat Padat untuk memahami bagaimana struktur kristal terbentuk dari <b>kisi (lattice)</b> dan <b>basis</b>.</p>
+      <p class="eq">Crystal Structure = Lattice + Basis</p>
+      <button class="btn" data-p="simulasi">▶ Mulai Simulasi</button>
+      <button class="btn ghost" data-p="explorer">◈ Jelajahi Kristal</button>
+    </div>
+    
+  </div>
+  <div class="card">
+    <h3>KELOMPOK 4 – Fisika Zat Padat</h3>
+    <p>Program Studi Pendidikan Fisika</p>
+    <ol class="members" id="membersList"></ol>
+  </div>
+</section>
+
+<!-- ===== MATERI ===== -->
+<section id="materi" class="page">
+  <h2>Materi Pembelajaran</h2>
+  <div class="card"><h3>1. Struktur kristal</h3>
+    <p>Susunan atom yang berulang secara periodik dalam ruang.</p>
+    <p class="eq">Crystal Structure = Lattice + Basis</p></div>
+  <div class="grid">
+    <div class="card"><h3>2. Lattice (kisi)</h3><p>Susunan titik yang berulang periodik. Titik kisi adalah <b>titik matematis</b>, bukan otomatis atom.</p><p class="eq">R = n a + m b</p><p class="small">n, m bilangan bulat; a, b vektor translasi kisi.</p></div>
+    <div class="card"><h3>3. Basis</h3><p>Atom atau kelompok atom yang ditempatkan pada <b>setiap</b> titik kisi.</p><p class="eq">r = u a + v b</p><p class="small">u, v: koordinat fraksional.</p></div>
+    <div class="card"><h3>4. Lattice vs basis</h3><p><b>Lattice</b>: pola titik. <b>Basis</b>: isi atom di tiap titik. Kisi yang sama dapat menghasilkan kristal berbeda bila basisnya berbeda.</p></div>
+    <div class="card"><h3>5. Unit cell (sel satuan)</h3><p>Bagian kisi yang, bila ditranslasikan, membentuk seluruh kisi.</p></div>
+    <div class="card"><h3>6. Hubungan ketiganya</h3><p>Tempatkan basis pada setiap titik kisi, lalu ulangi mengikuti vektor translasi.</p><p class="eq">r_total = R + r_basis</p></div>
+    <div class="card"><h3>7. Translasi &amp; periodik</h3><p>Translasi menggeser seluruh struktur sejauh T = n a + m b; struktur tampak identik setelah digeser.</p></div>
+  </div>
+  <h3>Pembentukan bertahap</h3>
+  <div class="grid4">
+    <figure><svg id="m1" viewBox="0 0 220 180"></svg><figcaption>① Kisi saja (titik matematis)</figcaption></figure>
+    <figure><svg id="m2" viewBox="0 0 220 180"></svg><figcaption>② Basis saja (2 atom)</figcaption></figure>
+    <figure><svg id="m3" viewBox="0 0 220 180"></svg><figcaption>③ Kisi + basis di setiap titik</figcaption></figure>
+    <figure><svg id="m4" viewBox="0 0 220 180"></svg><figcaption>④ Hasil: struktur kristal</figcaption></figure>
+  </div>
+  <h3>Lebih jauh: sel satuan dan struktur kubik</h3>
+  <div class="grid">
+    <div class="card"><h3>8. Primitive vs conventional cell</h3><p><b>Primitive cell</b>: sel terkecil yang memuat tepat satu titik kisi. <b>Conventional cell</b>: sel agar simetri tampak jelas (kubus); boleh memuat lebih dari satu titik kisi.</p></div>
+    <div class="card"><h3>9. Atom efektif</h3><p>Atom di sudut dibagi 8, di sisi 4, di muka 2, di dalam 1.</p><p class="eq">N = N<sub>dalam</sub> + N<sub>muka</sub>/2 + N<sub>sisi</sub>/4 + N<sub>sudut</sub>/8</p></div>
+    <div class="card"><h3>10. Bilangan koordinasi (CN)</h3><p>Jumlah tetangga terdekat (jarak sama &amp; terkecil). Makin besar CN, makin rapat.</p></div>
+    <div class="card"><h3>11. Atomic Packing Factor (APF)</h3><p>Perbandingan volume atom terhadap volume sel.</p><p class="eq">APF = N · (4/3)πr³ / a³</p></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Simple Cubic (SC)</h3><p>Atom di 8 sudut: N = 8 × 1/8 = <b>1</b>.</p><p class="small">2r = a</p><p class="eq">CN = 6 · APF = π/6 ≈ 0,52</p></div>
+    <div class="card"><h3>Body-Centered Cubic (BCC)</h3><p>8 sudut + 1 pusat badan: N = <b>2</b>.</p><p class="small">4r = a√3</p><p class="eq">CN = 8 · APF = π√3/8 ≈ 0,68</p></div>
+    <div class="card"><h3>Face-Centered Cubic (FCC)</h3><p>8 sudut + 6 pusat bidang: N = <b>4</b>.</p><p class="small">4r = a√2</p><p class="eq">CN = 12 · APF = π√2/6 ≈ 0,74</p></div>
+  </div>
+</section>
+
+<!-- ===== SIMULASI (Crystal Builder 2D) ===== -->
+<section id="simulasi" class="page">
+  <h2>Simulasi Crystal Builder</h2>
+  <div class="sim">
+    <form id="ctl" class="panel">
+      <fieldset><legend>1. Lattice Designer</legend>
+        <label>Jenis kisi
+          <select id="ltype">
+            <option value="sq" selected>Square</option><option value="rect">Rectangular</option>
+            <option value="obl">Oblique</option><option value="hex">Hexagonal</option>
+          </select></label>
+        <label>a (Å) <input type="range" id="a" min="1.5" max="4" step="0.1" value="3"><output></output></label>
+        <label>b (Å) <input type="range" id="b" min="1.5" max="4" step="0.1" value="2"><output></output></label>
+        <label>Sudut θ (°) <input type="range" id="ang" min="40" max="140" step="1" value="75"><output></output></label>
+        <label>Pengulangan horizontal <input type="range" id="nx" min="1" max="8" step="1" value="4"><output></output></label>
+        <label>Pengulangan vertikal <input type="range" id="ny" min="1" max="8" step="1" value="4"><output></output></label>
+        <p class="small">R = n a + m b. Titik kisi bukan otomatis atom.</p>
+      </fieldset>
+      <fieldset><legend>2. Basis Creator</legend>
+        <div id="atomBasisControls">
+          <label>Jenis basis
+            <select id="btype"><option value="1" selected>Satu atom</option><option value="2">Dua atom</option></select></label>
+          <label id="atom1U"><span class="dot c1"></span>Atom 1: u <input type="range" id="u1" min="0" max="1" step="0.01" value="0.25"><output></output></label>
+          <label id="atom1V"><span class="dot c1"></span>Atom 1: v <input type="range" id="v1" min="0" max="1" step="0.01" value="0.25"><output></output></label>
+          <label id="atom1Element">Unsur atom 1 <select id="e1"></select></label>
+          <div id="g2">
+            <label><span class="dot c2"></span>Atom 2: u <input type="range" id="u2" min="0" max="1" step="0.01" value="0.75"><output></output></label>
+            <label><span class="dot c2"></span>Atom 2: v <input type="range" id="v2" min="0" max="1" step="0.01" value="0.75"><output></output></label>
+            <label id="atom2Element">Unsur atom 2 <select id="e2"></select></label>
+          </div>
+          <div id="gx"></div>
+          <button type="button" class="btn ghost" id="addAt">+ Tambah atom</button>
+        </div>
+        <div id="moleculePosition" hidden>
+          <label>Posisi pusat molekul: u <input type="range" id="mu" min="0" max="1" step="0.01" value="0.25"><output></output></label>
+          <label>Posisi pusat molekul: v <input type="range" id="mv" min="0" max="1" step="0.01" value="0.25"><output></output></label>
+        </div>
+        <label>Molekul sederhana sebagai basis
+          <select id="mol"><option value="">Tidak ada</option><option value="h2o">H₂O — Air</option><option value="co2">CO₂ — Karbon dioksida</option>
+<option value="nh3">NH₃ — Amonia</option><option value="ch4">CH₄ — Metana</option>
+<option value="o2">O₂ — Oksigen</option><option value="n2">N₂ — Nitrogen</option>
+<option value="hcl">HCl — Hidrogen klorida</option><option value="so2">SO₂ — Sulfur dioksida</option>
+<option value="ch3oh">CH₃OH — Metanol</option><option value="c2h4">C₂H₄ — Etena</option></select></label>
+        <p class="small" id="basisModeHint">Pilih satu atau dua atom, atau pilih molekul untuk menjadikannya basis.</p>
+      </fieldset>
+      <fieldset><legend>3. Crystal Generator</legend>
+        <p class="small">From Lattice to Crystal Structure:</p>
+        <button type="button" class="btn ghost" data-st="1">① Lattice</button>
+        <button type="button" class="btn ghost" data-st="2">② + Basis</button>
+        <button type="button" class="btn ghost" data-st="3">③ Crystal</button>
+        <button type="button" class="btn" id="gen">GENERATE CRYSTAL</button>
+        <button type="button" class="btn ghost" id="reset">Reset</button>
+        <label class="chk"><input type="checkbox" id="cLat" checked> Show Lattice</label>
+        <label class="chk"><input type="checkbox" id="cBas" checked> Show Basis</label>
+        <label class="chk"><input type="checkbox" id="cCell" checked> Show Unit Cell</label>
+      </fieldset>
+    </form>
+    <div>
+      <svg id="simSvg" viewBox="0 0 800 520"></svg>
+      <div class="legend">
+        <span><i class="lp"></i> Titik kisi (matematis)</span>
+        <span><i class="dot c1"></i> Atom 1</span>
+        <span><i class="dot c2"></i> Atom 2</span>
+        <span><i class="cellkey"></i> Unit cell</span>
+        <span><i class="vec"></i> Vektor a, b</span>
+      </div>
+      <div id="info" class="card"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPLORER ===== -->
+<section id="explorer" class="page">
+  <h2>Crystal Explorer</h2>
+  <div class="sim">
+    <div class="panel">
+      <fieldset><legend>1. Katalog Material</legend>
+        <div id="xcat"></div>
+      </fieldset>
+      <fieldset><legend>2. Animasi menuju struktur atom</legend>
+        <button type="button" class="btn" id="xgo">▶ Zoom to Atomic Structure</button>
+        <button type="button" class="btn ghost" id="xre">↻ Replay</button>
+        <button type="button" class="btn ghost" id="xsk">⏭ Skip</button>
+        <p class="small">Animasi adalah <b>ilustrasi konseptual</b>, bukan pembesaran literal foto material hingga atom terlihat.</p>
+      </fieldset>
+      <fieldset><legend>3. Kontrol model 3D</legend>
+        <button type="button" class="btn ghost" id="xreset">Reset tampilan</button>
+        <label class="chk"><input type="checkbox" id="xcell" checked> Unit cell</label>
+        <label class="chk"><input type="checkbox" id="xatm" checked> Atom</label>
+        <label class="chk"><input type="checkbox" id="xtouch"> Perbesar bola atom</label>
+        <p class="small">Seret = putar · scroll / cubit = zoom · klik/ketuk atom = tetangga terdekat.</p>
+      </fieldset>
+    </div>
+    <div>
+      <div id="xstage" class="xstage">
+        <div id="xmaterial" class="xmaterial">
+          <div class="specimen-photo" id="xphoto"></div><div class="specimen-shade"></div>
+          <div class="specimen-title"><span id="xmatSymbol">Fe</span><strong id="xmatName">Besi</strong><small id="xmatCaption">Sampel material — tampilan makroskopis</small></div>
+        </div>
+        <canvas id="xcanvas" aria-label="Model struktur kristal 3D"></canvas>
+        <div id="xstageLabel">Pilih material dari katalog untuk memulai.</div>
+        <div id="xcap">Tampilan awal: material dalam bentuk makroskopis.</div>
+      </div>
+      <div id="xsel" class="card small">Klik/ketuk sebuah atom untuk melihat tetangga terdekatnya.</div>
+      <div id="xinfo" class="card"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPARE ===== -->
+<section id="compare" class="page">
+  <h2>Compare Structures</h2>
+  <div class="card">
+    <h3>Perbandingan SC, BCC, dan FCC</h3>
+    <p>Tiga model 3D berdampingan. Seret untuk memutar, scroll untuk zoom, dan centang untuk menampilkan/menyembunyikan.</p>
+  </div>
+  <div class="cmpgrid" id="cmpgrid">
+    <div class="cmpcell">
+      <h3>Simple Cubic</h3>
+      <div class="cmpview" id="cmpSC"></div>
+      <label class="chk"><input type="checkbox" data-c="sc" checked> Tampilkan</label>
+    </div>
+    <div class="cmpcell">
+      <h3>Body-Centered Cubic</h3>
+      <div class="cmpview" id="cmpBCC"></div>
+      <label class="chk"><input type="checkbox" data-c="bcc" checked> Tampilkan</label>
+    </div>
+    <div class="cmpcell">
+      <h3>Face-Centered Cubic</h3>
+      <div class="cmpview" id="cmpFCC"></div>
+      <label class="chk"><input type="checkbox" data-c="fcc" checked> Tampilkan</label>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Tabel Perbandingan</h3>
+    <div class="tablewrap">
+      <table class="cmptable">
+        <thead><tr><th>Parameter</th><th>SC</th><th>BCC</th><th>FCC</th></tr></thead>
+        <tbody>
+          <tr><td>Jumlah atom efektif per unit sel konvensional</td><td>1</td><td>2</td><td>4</td></tr>
+          <tr><td>Bilangan koordinasi (CN)</td><td>6</td><td>8</td><td>12</td></tr>
+          <tr><td>Atomic Packing Factor (APF)</td><td>0,52</td><td>0,68</td><td>0,74</td></tr>
+          <tr><td>Posisi atom</td><td>8 sudut</td><td>8 sudut + pusat badan</td><td>8 sudut + 6 pusat muka</td></tr>
+          <tr><td>Hubungan jari-jari</td><td>2r = a</td><td>4r = a√3</td><td>4r = a√2</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Posisi atom</h3><p>SC: 8 sudut. BCC: 8 sudut + pusat badan. FCC: 8 sudut + 6 pusat muka.</p></div>
+    <div class="card"><h3>Menghitung atom efektif</h3><p>Sudut /8, muka /2, sisi /4, dalam /1. SC: 8×1/8=1. BCC: 8×1/8+1=2. FCC: 8×1/8+6×1/2=4.</p></div>
+    <div class="card"><h3>Bilangan koordinasi</h3><p>SC=6, BCC=8, FCC=12. Makin besar CN, makin rapat susunan.</p></div>
+    <div class="card"><h3>APF &amp; kerapatan</h3><p>SC (0,52) &lt; BCC (0,68) &lt; FCC (0,74). FCC paling rapat.</p></div>
+  </div>
+</section>
+
+<!-- ===== KUIS ===== -->
+<section id="kuis" class="page">
+  <h2>Crystal Mission</h2>
+  <div id="quiz" class="card"></div>
+</section>
+
+<!-- ===== TENTANG ===== -->
+<section id="tentang" class="page">
+  <h2>Tentang</h2>
+  <div class="card"><h3>Crystal Builder</h3>
+    <p>Virtual Laboratory of Crystal Structure: simulasi 2D dan 3D untuk mempelajari struktur kristal = lattice + basis.</p>
+    <h3>Tujuan</h3>
+    <p>Membantu pengguna memahami pembentukan struktur kristal melalui simulasi interaktif.</p>
+    <h3>Petunjuk penggunaan</h3>
+    <ol>
+      <li>Buka <b>Learn Crystal</b> untuk konsep dasar.</li>
+      <li>Di <b>Crystal Builder</b>, atur kisi dan basis lalu tekan GENERATE CRYSTAL.</li>
+      <li>Jelajahi material nyata di <b>Crystal Explorer</b>.</li>
+      <li>Bandingkan SC/BCC/FCC di <b>Compare Structures</b>.</li>
+      <li>Uji pemahaman di <b>Crystal Mission</b>.</li>
+    </ol>
+    <h3>Identitas</h3>
+    <p>Mata kuliah: Fisika Zat Padat – Program Studi Pendidikan Fisika<br><b>KELOMPOK 4</b></p>
+    <ol class="members" id="membersList2"></ol>
+  </div>
+</section>
+</main>
+
+<footer>© Kelompok 4 – Fisika Zat Padat · Pendidikan Fisika</footer>
+<script src="script.js"></script>
+</body>
+</html>
